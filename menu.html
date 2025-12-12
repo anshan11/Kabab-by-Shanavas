@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kabab by Shanavas - Menu</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="minecraft-header">
+            <h1 class="minecraft-title">⚔️ Kabab by Shanavas ⚔️</h1>
+            <nav class="minecraft-nav">
+                <a href="menu.html" class="nav-btn active">Order Food</a>
+                <a href="admin.html" class="nav-btn">Admin</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- Token Lookup Section -->
+            <div class="token-lookup-section">
+                <div class="minecraft-box">
+                    <h2>🔍 Track Your Order</h2>
+                    <div class="token-search">
+                        <input type="text" id="tokenInput" placeholder="Enter your order token (e.g., MC-0, MC-1, MC-100)" class="token-input">
+                        <button class="minecraft-btn primary" id="searchTokenBtn">Search</button>
+                    </div>
+                    <div id="tokenResult" class="token-result"></div>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <h2 class="section-title">🍽️ Our Menu</h2>
+                
+                <div class="menu-categories">
+                    <button class="category-btn active" data-category="all">All Items</button>
+                    <button class="category-btn" data-category="food">Food</button>
+                    <button class="category-btn" data-category="drinks">Drinks</button>
+                    <button class="category-btn" data-category="desserts">Desserts</button>
+                </div>
+
+                <div class="menu-grid" id="menuGrid">
+                    <!-- Menu items will be dynamically loaded -->
+                </div>
+            </div>
+
+            <div class="cart-section">
+                <div class="minecraft-box cart-box">
+                    <h2>🛒 Your Cart</h2>
+                    <div id="cartItems" class="cart-items">
+                        <p class="empty-cart">Your cart is empty</p>
+                    </div>
+                    <div class="cart-total">
+                        <strong>Total: <span id="cartTotal">$0.00</span></strong>
+                    </div>
+                    <button class="minecraft-btn primary" id="checkoutBtn" disabled>Checkout</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Checkout Modal -->
+        <div id="checkoutModal" class="modal">
+            <div class="modal-content minecraft-box">
+                <span class="close">&times;</span>
+                <h2>📝 Order Details</h2>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="customerName">Your Name:</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone:</label>
+                        <input type="tel" id="customerPhone" required>
+                    </div>
+                    <div class="order-summary" id="orderSummary"></div>
+                    <button type="submit" class="minecraft-btn primary">Place Order</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Order Confirmation Modal -->
+        <div id="orderModal" class="modal">
+            <div class="modal-content minecraft-box">
+                <span class="close">&times;</span>
+                <h2>✅ Order Placed!</h2>
+                <p id="orderConfirmation"></p>
+                <div id="orderTokenDisplay" class="token-display"></div>
+                <button class="minecraft-btn primary" onclick="closeOrderModal()">Continue Shopping</button>
+            </div>
+        </div>
+
+        <footer class="minecraft-footer">
+            <p>© 2024 Minecraft Cafe - Crafted with ❤️</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+

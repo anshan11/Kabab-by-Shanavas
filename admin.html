@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kabab by Shanavas- Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="minecraft-header">
+            <h1 class="minecraft-title">⚔️ Kabab by Shanavas ⚔️</h1>
+            <nav class="minecraft-nav">
+                <a href="menu.html" class="nav-btn">Order Food</a>
+                <a href="admin.html" class="nav-btn active">Admin</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- Login Section -->
+            <div id="loginSection" class="admin-section">
+                <div class="minecraft-box login-box">
+                    <h2>🔐 Admin Login</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="adminUsername">Username:</label>
+                            <input type="text" id="adminUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminPassword">Password:</label>
+                            <input type="password" id="adminPassword" required>
+                        </div>
+                        <button type="submit" class="minecraft-btn primary">Login</button>
+                    </form>
+                    <p class="admin-hint">Default: admin / C@fe-2024!</p>
+                </div>
+            </div>
+
+            <!-- Admin Panel -->
+            <div id="adminPanel" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h2>🛠️ Admin Panel</h2>
+                    <button class="minecraft-btn secondary" id="logoutBtn">Logout</button>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="orders">Orders</button>
+                    <button class="tab-btn" data-tab="menu">Manage Menu</button>
+                    <button class="tab-btn" data-tab="stats">Statistics</button>
+                </div>
+
+                <!-- Orders Tab -->
+                <div id="ordersTab" class="tab-content active">
+                    <div class="minecraft-box">
+                        <h3>📋 Recent Orders</h3>
+                        <div id="ordersList" class="orders-list">
+                            <!-- Orders will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Management Tab -->
+                <div id="menuTab" class="tab-content">
+                    <div class="minecraft-box">
+                        <h3>🍽️ Menu Management</h3>
+                        <button class="minecraft-btn primary" id="addItemBtn">+ Add New Item</button>
+                        <div id="menuItemsList" class="menu-items-list">
+                            <!-- Menu items will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics Tab -->
+                <div id="statsTab" class="tab-content">
+                    <div class="minecraft-box">
+                        <h3>📊 Statistics</h3>
+                        <div class="stats-grid">
+                            <div class="stat-block">
+                                <div class="stat-value" id="totalOrders">0</div>
+                                <div class="stat-label">Total Orders</div>
+                            </div>
+                            <div class="stat-block">
+                                <div class="stat-value" id="totalRevenue">$0.00</div>
+                                <div class="stat-label">Total Revenue</div>
+                            </div>
+                            <div class="stat-block">
+                                <div class="stat-value" id="pendingOrders">0</div>
+                                <div class="stat-label">Pending Orders</div>
+                            </div>
+                            <div class="stat-block">
+                                <div class="stat-value" id="menuItems">0</div>
+                                <div class="stat-label">Menu Items</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add/Edit Item Modal -->
+            <div id="itemModal" class="modal">
+                <div class="modal-content minecraft-box">
+                    <span class="close">&times;</span>
+                    <h2 id="modalTitle">Add Menu Item</h2>
+                    <form id="itemForm">
+                        <input type="hidden" id="itemId">
+                        <div class="form-group">
+                            <label for="itemName">Item Name:</label>
+                            <input type="text" id="itemName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemDescription">Description:</label>
+                            <textarea id="itemDescription" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemPrice">Price ($):</label>
+                            <input type="number" id="itemPrice" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemCategory">Category:</label>
+                            <select id="itemCategory" required>
+                                <option value="food">Food</option>
+                                <option value="drinks">Drinks</option>
+                                <option value="desserts">Desserts</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemImage">Image URL (optional):</label>
+                            <input type="url" id="itemImage" placeholder="https://example.com/item.jpg">
+                        </div>
+                        <div class="form-group">
+                            <label for="itemEmoji">Emoji Icon:</label>
+                            <input type="text" id="itemEmoji" placeholder="🍔" required>
+                        </div>
+                        <button type="submit" class="minecraft-btn primary">Save Item</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <footer class="minecraft-footer">
+            <p>© 2024 Minecraft Cafe - Crafted with ❤️</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
